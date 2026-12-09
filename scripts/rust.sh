@@ -15,8 +15,13 @@ if ! (type "cargo" >/dev/null 2>&1); then
 fi
 
 # Install Rust Apps
-echo "Installing cargo-binstall"
-cargo install -q cargo-binstall
+if ! (type "cargo-binstall" >/dev/null 2>&1); then
+  echo "Installing cargo-binstall"
+  curl -L --proto '=https' --tlsv1.2 -sSf \
+    https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh \
+    >install-binstall.sh
+  bash install-binstall.sh && rm install-binstall.sh
+fi
 echo "Installing Rust Apps"
 cargo-binstall -q -y --only-signed --locked \
   bp \
