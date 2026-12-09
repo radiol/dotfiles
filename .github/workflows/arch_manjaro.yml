@@ -27,7 +27,6 @@ jobs:
           pacman -Sy -q --noconfirm --needed gnupg archlinux-keyring
           pacman-key --init
           pacman-key --populate archlinux
-          pacman-key --refresh-keys
       - name: Update pacman
         run: pacman -Syu -q --noconfirm
       - name: Install build deps
@@ -91,7 +90,6 @@ jobs:
           pacman -Sy -q --noconfirm --needed gnupg manjaro-keyring archlinux-keyring
           pacman-key --init
           pacman-key --populate archlinux manjaro
-          pacman-key --refresh-keys
       - name: Update pacman
         run: pacman -Syu -q --noconfirm
       - name: Install build deps
