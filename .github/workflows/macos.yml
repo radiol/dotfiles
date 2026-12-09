@@ -5,7 +5,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-concurrency: dotfiles-test-macos
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   macos-test:
     runs-on: macos-latest
@@ -17,12 +19,11 @@ jobs:
       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
     steps:
       - uses: actions/checkout@v3
-      - name: Extract branch name for push
-        if: github.event_name == 'push'
-        run: echo "CURRENT_BRANCH=${GITHUB_REF#refs/heads/}" >> $GITHUB_ENV
-      - name: Extract branch name for pull request
-        if: github.event_name == 'pull_request'
-        run: echo "CURRENT_BRANCH=${{ github.head_ref }}" >> $GITHUB_ENV
+      - name: Copy checkout to chezmoi source dir
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.local/share"
+          cp -a "$GITHUB_WORKSPACE" "$HOME/.local/share/chezmoi"
       - name: Prepare toolchain (brew / xcode)
         shell: bash
         run: |
@@ -41,7 +42,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply --branch "${{ env.CURRENT_BRANCH }}" radiol
+          /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply
       - name: Check chezmoi targets match the source state
         shell: bash
         run: |
