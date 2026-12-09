@@ -6,7 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency: dotfiles-test-ubuntu
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ubuntu-test:
@@ -16,13 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Extract branch name for push
-        if: github.event_name == 'push'
-        run: echo "CURRENT_BRANCH=${GITHUB_REF#refs/heads/}" >> $GITHUB_ENV
-
-      - name: Extract branch name for pull request
-        if: github.event_name == 'pull_request'
-        run: echo "CURRENT_BRANCH=${{ github.head_ref }}" >> $GITHUB_ENV
+      - name: Copy checkout to chezmoi source dir
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.local/share"
+          cp -a "$GITHUB_WORKSPACE" "$HOME/.local/share/chezmoi"
 
       - name: apt update & install deps
         shell: bash
@@ -41,7 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply --branch "${{ env.CURRENT_BRANCH }}" radiol
+          /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply
 
       - name: Set up linuxbrew PATH
         shell: bash
