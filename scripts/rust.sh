@@ -31,11 +31,10 @@ cargo-binstall -q -y --only-signed --locked \
   cargo-update \
   eza \
   git-delta \
+  sheldon \
   starship \
   topgrade \
   xcp \
   zoxide
-
-cargo install -q --locked sheldon
 
 echo "::endgroup::"
