@@ -20,13 +20,10 @@ cargo install -q cargo-binstall
 echo "Installing Rust Apps"
 cargo-binstall -q -y --only-signed --locked \
   bp \
-  cargo-edit \
-  cargo-update \
-  cargo-udeps \
-  cargo-watch \
-  cargo-nextest \
-  cargo-audit \
+  cargo-deny \
   cargo-release \
+  cargo-sweep \
+  cargo-update \
   eza \
   git-delta \
   starship \
