@@ -9,14 +9,17 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
 
 jobs:
   ubuntu-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       MISE_PYTHON_PRECOMPILED_FLAVOR: install_only_stripped
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Copy checkout to chezmoi source dir
         shell: bash

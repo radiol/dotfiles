@@ -8,16 +8,19 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
 jobs:
   arch-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     # if: ${{ contains(github.event.head_commit.message, "[CI]") }}
     container:
       image: archlinux:latest
     env:
       MISE_PYTHON_PRECOMPILED_FLAVOR: install_only_stripped
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Copy checkout to chezmoi source dir
         shell: bash
         run: |
@@ -71,13 +74,14 @@ jobs:
           bash tests/smoke/im-conf.sh
   manjaro-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     # if: ${{ contains(github.event.head_commit.message, "[CI]") }}
     container:
       image: manjarolinux/base:latest
     env:
       MISE_PYTHON_PRECOMPILED_FLAVOR: install_only_stripped
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Copy checkout to chezmoi source dir
         shell: bash
         run: |
