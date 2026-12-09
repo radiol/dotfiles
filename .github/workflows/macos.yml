@@ -46,32 +46,11 @@ jobs:
         run: |
           set -euo pipefail
           /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply
-      - name: Check chezmoi targets match the source state
+      - name: Run smoke checks
         shell: bash
-        run: |
-          bash tests/smoke/chezmoi-verify.sh
+        run: bash tests/smoke/run.sh
       - name: Run unit tests
         shell: bash
         run: |
           eval "$($HOME/.local/bin/mise activate bash)"
           bash tests/unit/run.sh
-      - name: Check zsh starts cleanly with sheldon plugins
-        shell: bash
-        run: |
-          bash tests/smoke/sheldon.sh
-      - name: Check lazy.nvim dir
-        shell: bash
-        run: |
-          bash tests/smoke/nvim.sh
-      - name: Check go app (gomi) is available
-        shell: bash
-        run: |
-          bash tests/smoke/gomi.sh
-      - name: Check yazi packages are installed
-        shell: bash
-        run: |
-          bash tests/smoke/yazi-packages.sh
-      - name: Check IME config file is deployed only on arch
-        shell: bash
-        run: |
-          bash tests/smoke/im-conf.sh
