@@ -31,10 +31,16 @@ cargo-binstall -q -y --only-signed --locked \
   cargo-update \
   eza \
   git-delta \
-  sheldon \
-  starship \
-  topgrade \
   xcp \
   zoxide
+
+# These publish unsigned binaries only, so --only-signed would build them
+# from source, which is slow (especially on macOS). Take them from the
+# project's own GitHub releases instead; without the compile strategy a
+# missing binary fails the install rather than falling back to a slow build.
+cargo-binstall -q -y --locked --strategies crate-meta-data \
+  sheldon \
+  starship \
+  topgrade
 
 echo "::endgroup::"
