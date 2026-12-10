@@ -1,0 +1,324 @@
+## [2.0.0] - 2026-12-10
+
+### 🚀 Features
+
+- Add render-markdown.nvim
+- Update git alias to generate conventional commits
+- Add render_modes and code options for markdown rendering
+- Integrate copilot into nvim-cmp.
+- Add nvim-markdown plugin for markdown filetype
+- Add GitHub CLI installation to scripts
+- Add gh extension installation script
+- Add nvim-cmp plugin configuration to fix too long completion
+- Add avante-nvim to community.lua
+- Add initial configuration settings for btop v. 1.4.0
+- Update btop.conf with GPU info settings
+- Add search plugin(grug-far.nvim) in AstroNvim
+- Update AstroNvim ver.4 -> ver.5
+- Enable completion menu in cmdline and set preselect to false
+- Add snacks plugin configuration for replacing hlchunk
+- Add MasonToolsInstall command to run AstroNvim installation
+- Add completion options for blink plugin. auto_insert false, ghost_text true
+- Update snacks.lua with scroll animation options
+- Add smear-cursor plugin configuration
+- Add recipe for caching color scheme
+- Rust keymapping for only rust file.
+- Update customization of dashboard options
+- Add LazyVim configuration and plugins
+- Add yazi config
+- Add yazi package to installer scripts
+- Add y function for changing directory using yazi
+- Add new recipe for heirline mode text statusline
+- *(alias)* Update and add alias functions for accn, ccn, and ccs
+- Add zeno-zsh plugin configuration and snippets
+- Add new GitHub CLI snippets for creating and merging PRs
+- Add pueue snippet to config.yml
+- Add git checkout alias for switching branches
+- Add script to install Homebrew Apps for macOS and Ubuntu
+- Add git and zsh to brew installation script
+- Add jq package to brew and remove jq package from ubuntu script
+- Add "pnpm" to disabled steps in topgrade config
+- Update plugin dependencies and function calls
+- Add .luarc.json configuration file
+- Update Core Plugins
+- Add condition to not show completion during search
+- Add Mise activation to dot_zshrc
+- Add latest versions of mise tools to config and remove some from brew and pacman scripts
+- Activate Mise for zsh in installation script
+- Add mise activation in go.sh
+- Add go installation in brew and pacman scripts
+- Install applications by mise.
+- Add zsh completions for gh and mise
+- Add zsh-abbr plugin to sheldon config and remove zeno.zsh
+- Improve zsh startup performance with zsh-defer
+- Update compinit plugin with zcompdump cache directory
+- Add Pueue abbreviations
+- Brewとpacmanに新しいパッケージを追加
+- *(brew)* Homebrewのクリーンアップ機能を追加
+- *(config)* 新しい設定ファイルを追加
+- *(dot_zshenv)* Add environment variable(MISE_GO_SET_GOBIN=false)
+- *(config)* Add initial ghostty configuration file
+- *(config)* Change quick terminal keybinding
+- *(zsh)* Add dynamic completion for jj command
+- *(zsh)* Aicommitsエイリアスを追加
+- *(nvim)* Venv-selectorプラグインを追加
+- *(nvim)* クリップボード設定を追加(X11/Wayland/OSC52対応)
+- *(nvim)* Add transparent-nvim, sort categories, and add yanky cycle keymaps
+- *(nvim)* Add picker-lsp-mappings recipe
+- *(fonts)* Add macOS support to UDEVGothic installer
+- *(mise)* Install default tools via mise
+- *(mise)* Add python as global mise tool
+- *(keymaps)* Add floating terminal toggle with <C-t>
+- *(zsh)* Add pnpm PATH configuration
+- *(lazygit)* Add aicommit2 integration with fzf preview
+- *(lazygit)* Add quick commit with aicommit2 integration
+- *(ci)* Add error trap and group to arch.sh
+- *(ci)* Add error trap and group to manjaro.sh
+- *(ci)* Add error trap and group to brew.sh
+- *(ci)* Add error trap to remaining scripts
+- *(yazi)* Manage plugins via ya pkg instead of chezmoi
+- Add vim-suda plugin with smart_edit enabled to neovim
+- Add zellij abbreviation
+- Carry over fzf settings from fzf-zsh-plugin
+- Run sheldon lock when zsh plugin files change
+- Use carapace for shell completion
+- Search history by prefix up to the cursor with arrow keys
+- Do not save commands that were not found to the history file
+- Manage shared tools with a chezmoi-managed mise config
+- Install cross-platform CLI tools with mise
+- Install gomi with mise instead of go install
+- Install uv, jq and cargo-binstall with mise and drop cmake
+
+### 🐛 Bug Fixes
+
+- Add environment variables for fcitx5
+- Update OS check in zshenv template
+- Fix zed config in keymap.json
+- AstroNvim: Add animation settings for snacks plugin
+- Remove specific version for sheldon installation
+- Nui.nvim use latest from main branch.
+- Update ignore pattern for lazy-lock.json and ssh/
+- Install yazi with snap
+- Install yazi with --classic option
+- Update snippet to correct cd command argument
+- Update ghq command to use $() instead of ()
+- Use 'source' to execute shell scripts
+- Update command to source zshrc in GitHub Actions
+- Update plugin dependencies revision numbers
+- Update package dependencies to latest commit hashes
+- Delete yazi/package.toml
+- Update defer template with pre and post hooks
+- Update Mise activation to use bash instead of zsh
+- Update mise activation to use bash instead of zsh
+- Update mise activation in go.sh
+- Remove mise configuration
+- Exec mise with full-path
+- Remove install plugins commands in mise.sh
+- Remove unnecessary zle accept-line command
+- Use return instead of exit0
+- Disable termsync to resolve Wezterm-Neovim rendering issues
+- *(brew)* Homebrewのクリーンアップでエラーを無視する
+- *(zsh)* Fix typos and unify stderr redirect in type checks
+- *(zsh)* Convert docker batch aliases to functions for runtime evaluation
+- *(zsh)* Remove duplicate compinit from brew-completions
+- *(nvim)* Suppress lua_ls and selene lint warnings
+- *(nvim)* OSC 52 clipboard to copy-only with local cache for paste
+- *(fonts)* Use GITHUB_TOKEN for authenticated API requests
+- *(fonts)* Avoid unbound variable error with empty array under bash -u
+- *(ci)* Pass GITHUB_TOKEN to chezmoi step on macOS
+- *(ci)* Pass GITHUB_TOKEN to chezmoi step on all OS workflows
+- *(nvim)* Reorder imports to load extras before custom plugins
+- *(mise)* Remove btop as it is unsupported on darwin/arm64
+- *(ci)* Activate mise in bash to resolve nvim PATH in GitHub Actions
+- *(ci)* Activate mise in bash to resolve nvim PATH for arch and manjaro
+- *(mise)* Pin lua to 5.4 and set GITHUB_TOKEN at job level for macos CI
+- *(ci)* Add linuxbrew to PATH after chezmoi on ubuntu
+- *(yazi)* Add rt.opener compatibility for full-border plugin
+- *(ci)* Replace expired GH_PAT with github.token in workflows
+- *(ci)* Correct ::error annotation syntax in trap handlers
+- *(ci)* Collapse MasonToolsInstall output with ::group:: annotation
+- *(yazi)* Update theme.toml for yazi v26 compatibility
+- Remove leading slash from .chezmoiignore patterns (#227)
+- Run yazi package script after mise installs yazi
+- Rebuild compinit dump once a day
+- Use $EDITOR and OS clipboard in fzf bindings
+- Set PNPM_HOME relative to XDG_DATA_HOME
+- Skip installed dependents check in macOS CI
+- Rebuild compdump when a completion directory changes
+- Activate mise before registering carapace completers
+- Improve changelog generation and allowed-tools in version-up command
+- *(zsh)* Ssh切断後に残るkitty keyboard protocolをプロンプト毎にリセット
+- Fail on HTTP errors when downloading rustup installer
+- Keep go install binaries in ~/go/bin with mise's go
+
+### 📚 Documentation
+
+- Update run_once_install.sh with completion message
+- Update comments in nui.lua
+- Add mise as Universal version manager
+- Replace volta to mise @README.md
+- *(readme)* Update Neovim configuration from AstroNvim to LazyVim
+- Add CI failure visibility improvement spec
+- Add CI failure visibility implementation plan
+- *(claude)* Codexへのコードレビュー委譲ルールを追加
+- *(claude)* 引用ブロック末尾の余分な行を削除
+
+### ⚡ Performance
+
+- *(zsh)* Use HOMEBREW_HOME instead of brew --prefix for faster shell startup
+- Speed up deferred zsh startup
+
+### 🚜 Refactor
+
+- Split neovim lua(render_markdown.lua)
+- Remove installation of gh extension
+- Remove redundant Copilot import line
+- Add group logging for AstroNvim sync
+- Add group and endgroup messages in scripts
+- Add group and endgroup messages for installation scripts
+- Split blink-copilot plugin configuration
+- Remove unnecessary dependency in blink.lua
+- Remove commented out AstroNvim installation code
+- Update plugin settings in noice.lua
+- Add event triggers for plugins
+- Merge blink-copilot config
+- Update routes in noice plugin configuration
+- Remove unnecessary command for Mise activation
+- Use guard
+- *(wezterm)* 不要な設定を削除する
+- *(zsh)* Improve usage CLI completion script
+- *(yazi)* Improve plugin layout padding compatibility
+- *(yazi)* Improve plugin layout padding compatibility
+- *(zsh)* Remove unused aliases in alias.zsh
+- *(mise)* Move bat cache build to mise.sh
+- *(zsh)* Migrate homebrew, mise, and starship init to sheldon
+- *(install)* Move neovim install from mise to brew/pacman
+- *(nvim)* Migrate from AstroNvim to LazyVim
+- *(lazygit)* Remove quick commit shortcut for aicommit2
+- Manage yazi plugin names only and leave revisions to ya
+- Move CI checks into tests/ scripts
+- Order deferred zsh files explicitly
+- Move pnpm config to zsh sync module
+- Remove zsh-completions plugin
+
+### 🎨 Styling
+
+- Update gomi colors in config.yaml
+- Remove commented out neovim initialize.
+- Update git checkout abbreviation handling
+- Update comments and remove unnecessary imports
+- Add ASCII art for dashboard header and key mappings
+- Reorder default sources in blink plugin
+- Update fzf_cd script to improve readability
+- Update btop configuration version to 1.4.4
+- *(settings)* テーマをGithubに変更
+- *(scripts/darwin.sh)* フォーマットの修正
+- *(wezterm)* Font=UDEV Gothic 35NF
+- *(wezterm)* Update config for window size
+- *(alias.zsh)* コードのフォーマットを修正
+- *(nvim)* Update community.lua indentation to tabs and fix python-ruff pack name
+- *(nvim)* Simplify clipboard OSC 52 function calls
+- *(nvim)* Convert community.lua indentation from tabs to spaces
+- *(nvim)* Sort lazyvim extras imports alphabetically
+- Use spaces for indentation in shell scripts
+
+### 🧪 Testing
+
+- Harden smoke checks and add chezmoi verify
+
+### ⚙️ Miscellaneous Tasks
+
+- Add pacman mirror fasttrack before system update
+- Remove community repo from pacman.conf
+- Remove unused LunarVim configurations
+- Remove unused Poetry configuration settings
+- Update runs-on to ubuntu-24.04
+- Add nvim command to install MasonTools
+- Snacks indent hlchunk with astrocommunity
+- Update shell completion for pueue commands
+- *(zsh)* Remove zsh-abbr from plugins.toml
+- Remove fzf custom commands
+- Remove private abbreviations file
+- Add linuxbrew shellenv setup
+- Add ignore rules for Neovim config files
+- Remove unused Nvim plugins configurations
+- Update plugin configurations for nvim-autopairs
+- Remove global "apply" key and add each plugins configuration
+- Remove unused completion script for _pueue
+- Remove unnecessary LunarVim path definition
+- Remove unused zeno.zsh config files
+- Gitignoreに設定ファイルを追加
+- グローバルgitignoreを更新しました
+- *(mise)* Mise configに新しいパッケージを追加
+- Btopのバージョンを1.4.5に更新
+- *(scripts)* Cargo-binstallオプションを更新
+- *(scripts)* Gtk2をインストールリストから削除
+- *(btop)* Update btop.conf version
+- *(btop)* Update
+- Btopの設定ファイルを削除する
+- *(arch, manjaro)* キーリングの初期化と更新を追加
+- *(arch, manjaro)* Sudoのインストールの後にpacman-keyの更新を移動
+- *(arch, manjaro)* GitHub Actionsのキーリング初期化を修正. keyringのインストールを追加
+- *(arch, manjaro)* Keyringの更新がpacmanの更新の前にくるように修正
+- *(wezterm)* Wayland設定を無効にするオプションを追加
+- *(arch)* Enhance build dependencies installation
+- *(macos)* Improve workflow robustness and error handling
+- *(ubuntu)* Enhance workflow robustness and dependency handling
+- *(zsh)* Adjust shell history command filtering
+- *(git)* Add *.orig to global gitignore
+- *(git)* Add secrets and credentials to global gitignore
+- *(git)* Git ac aliasを削除する
+- *(scripts)* Add gopass, direnv, aicommit2 to brew and pacman installations
+- *(pacman)* Add yay to package list
+- *(pacman)* Remove yay and aicommit2 installation
+- *(yazi)* Remove readonly LICENSE and README files from plugins
+- *(nvim)* Remove lazyvim config from chezmoi management
+- Add local-* pattern to chezmoiignore
+- *(nvim)* Add stylua config for lazyvim
+- *(nvim)* Add snacks and tiny-inline-diagnostic plugin configs for lazyvim
+- *(nvim)* Remove extras imports from lazy.lua
+- *(zsh)* Update mise completion spec file
+- Remove mise-managed tools from brew and pacman scripts
+- *(ci)* Use GH_PAT to avoid GitHub API rate limit
+- *(ci)* Add MISE_PYTHON_PRECOMPILED_FLAVOR for Python 3.14 install
+- *(rust)* Add cargo development tools and fix indentation
+- Add dot_claude configuration with CLAUDE.md and slash commands
+- *(git)* Add gh credential helper for GitHub and Gist
+- *(yazi)* Update plugin revisions to 38efe09
+- *(yazi)* Update plugin revisions to 39aaf6d
+- Update yazi plugin revisions to bb758e2
+- Regenerate mise zsh completion
+- Ignore docs directory in chezmoi
+- Remove stale homebrew.zsh via .chezmoiremove
+- Replace wezterm ssh domains lan/wan with gmk
+- Unpin lua version in mise setup
+- Migrate deprecated topgrade options and enable cleanup
+- Replace cargo tools in rust install script
+- Install cargo-binstall from prebuilt release
+- Install sheldon via cargo-binstall
+- Drop pacman-key --refresh-keys from arch workflows
+- Test the checked-out commit and scope concurrency per ref
+- Update checkout, add job timeouts and read-only permissions
+- Run smoke checks from a single script
+- Install unsigned cargo tools from official releases
+- Skip apt upgrade on CI runners
+- Stop installing aicommit2
+- Remove the ac2 alias for aicommit2
+- Remove the aicommit2 lazygit command
+- Drop Python build dependencies
+
+### 💼 Other
+
+- Too long line
+- Add lua lsp config
+- Luacheck suppress undefined global variables
+- Update config(Use wezterm.config_builder)
+- Change file manager->Neo-tree
+- Luacheck minor change.
+- Add nvim-ts-autotag
+- 14.0.0 delete git config
+- Update RustRunnables Command
+- Remove lsp_inlayhints
+- Add ensure install
+- Change installation method -> cargo.
+- Ignore system update on MacOS
