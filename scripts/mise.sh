@@ -26,21 +26,10 @@ echo "::group::Install tools via Mise"
 # Use full path since PATH may not include mise yet
 MISE="${HOME}/.local/bin/mise"
 
-"${MISE}" use --global bat
-"${MISE}" use --global bottom
-"${MISE}" use --global carapace
-"${MISE}" use --global chezmoi
-"${MISE}" use --global ghq
-"${MISE}" use --global github-cli
-"${MISE}" use --global jujutsu
-"${MISE}" use --global lefthook
-"${MISE}" use --global lua
-"${MISE}" use --global python
-"${MISE}" use --global ripgrep
-"${MISE}" use --global usage
-"${MISE}" use --global yazi
+# Install the tools in ~/.config/mise/conf.d/dotfiles.toml (and any
+# machine-specific ones in ~/.config/mise/config.toml)
+"${MISE}" install
 
-# Rebuild bat cache (e.g. for catppuccin theme)
 "${MISE}" exec bat -- bat cache --build
 
 echo "::endgroup::"

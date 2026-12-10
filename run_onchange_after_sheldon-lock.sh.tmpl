@@ -5,8 +5,8 @@
 # plugins.toml hash: {{ include "dot_config/sheldon/plugins.toml" | sha256sum }}
 # zsh files hash: {{ glob (joinPath .chezmoi.sourceDir "dot_config/zsh/*/*.zsh") | toJson | sha256sum }}
 
-# On a fresh machine sheldon is installed by cargo but may not be on PATH yet
-SHELDON="${HOME}/.cargo/bin/sheldon"
+# On a fresh machine sheldon is installed by mise but may not be on PATH yet
+SHELDON="${XDG_DATA_HOME:-${HOME}/.local/share}/mise/shims/sheldon"
 
 if command -v sheldon &>/dev/null; then
   sheldon=(sheldon)

@@ -1,0 +1,18 @@
+#!/bin/bash -eu
+
+# Install the shared mise tools whenever their list changes, so machines set
+# up before a tool was added get it too. Named 00- so it runs before the
+# other after scripts, which use these tools (yazi, sheldon).
+# dotfiles.toml hash: {{ include "dot_config/mise/conf.d/dotfiles.toml" | sha256sum }}
+
+MISE="${HOME}/.local/bin/mise"
+
+if [ ! -x "$MISE" ]; then
+  echo "mise not found, skipping mise install"
+  exit 0
+fi
+
+# The "cargo:" tools need cargo and cargo-binstall
+export PATH="${HOME}/.cargo/bin:${PATH}"
+
+"$MISE" install
