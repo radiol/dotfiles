@@ -52,5 +52,5 @@ jobs:
       - name: Run unit tests
         shell: bash
         run: |
-          eval "$($HOME/.local/bin/mise activate bash)"
+          eval "$("$HOME/.local/bin/mise" activate bash)"
           bash tests/unit/run.sh

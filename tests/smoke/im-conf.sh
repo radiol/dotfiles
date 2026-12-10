@@ -6,6 +6,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 os_release="${OS_RELEASE:-/etc/os-release}"
 os_id=""
 if [ -f "$os_release" ]; then
+  # The file is chosen at run time (tests point OS_RELEASE at a fake one)
+  # shellcheck source=/dev/null
   os_id="$(. "$os_release" && echo "${ID:-}")"
 fi
 
