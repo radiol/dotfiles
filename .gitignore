@@ -18,6 +18,7 @@
 # github files
 !.gitignore
 !.github/workflows/*
+!.github/dependabot.yml
 !README.md
 !CHANGELOG.md
 

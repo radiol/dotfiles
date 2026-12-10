@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install mise
         shell: bash
@@ -33,3 +33,9 @@ jobs:
         run: |
           mise exec shellcheck@0.12.0 aqua:rhysd/actionlint@1.7.12 chezmoi@latest \
             -- bash tests/lint.sh
+
+      - name: Check action pins
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/check-action-pins.sh
