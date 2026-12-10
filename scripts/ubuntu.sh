@@ -8,8 +8,12 @@ trap 'echo "::error file=${BASH_SOURCE[0]},line=${LINENO}::Command failed: ${BAS
 echo "::group::Ubuntu Install Apps"
 
 echo "Installing apps for Ubuntu"
-sudo apt update -qq && sudo apt upgrade -y -qq &&
-  sudo apt install -y -qq \
+sudo apt update -qq
+# CI runners are thrown away after each run, so upgrading them only costs time
+if [ -z "${CI:-}" ]; then
+  sudo apt upgrade -y -qq
+fi
+sudo apt install -y -qq \
     build-essential \
     curl \
     file \
