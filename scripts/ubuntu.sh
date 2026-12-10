@@ -18,21 +18,8 @@ sudo apt install -y -qq \
     curl \
     file \
     language-pack-ja \
-    libbz2-dev \
-    libffi-dev \
-    liblzma-dev \
-    libncursesw5-dev \
-    libreadline-dev \
-    libsqlite3-dev \
-    libssl-dev \
-    libxml2-dev \
-    libxmlsec1-dev \
-    llvm \
-    make \
     procps \
-    tk-dev \
-    wget \
-    zlib1g-dev &&
+    wget &&
   sudo apt autoclean -qq
 
 # Install wezterm for ubuntu
