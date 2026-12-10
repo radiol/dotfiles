@@ -43,16 +43,6 @@ source {{ .chezmoi.sourceDir }}/scripts/pacman.sh
 {{- end}}
 
 # ---------------------------------------------------------
-# Install UDEVGothic
-# ---------------------------------------------------------
-source {{ .chezmoi.sourceDir }}/scripts/udevgothic.sh
-
-# ---------------------------------------------------------
-# Install uv
-# ---------------------------------------------------------
-source {{ .chezmoi.sourceDir }}/scripts/uv.sh
-
-# ---------------------------------------------------------
 # Install rust
 # ---------------------------------------------------------
 source {{ .chezmoi.sourceDir }}/scripts/rust.sh
@@ -61,6 +51,11 @@ source {{ .chezmoi.sourceDir }}/scripts/rust.sh
 # Install mise
 # ---------------------------------------------------------
 source {{ .chezmoi.sourceDir }}/scripts/mise.sh
+
+# ---------------------------------------------------------
+# Install UDEVGothic (uses jq from mise)
+# ---------------------------------------------------------
+source {{ .chezmoi.sourceDir }}/scripts/udevgothic.sh
 
 # Create XDG folder
 mkdir -p ~/.local/state

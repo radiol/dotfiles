@@ -12,7 +12,7 @@ if [ ! -x "$MISE" ]; then
   exit 0
 fi
 
-# The "cargo:" tools need cargo and cargo-binstall
+# The "cargo:" tools need cargo
 export PATH="${HOME}/.cargo/bin:${PATH}"
 
 "$MISE" install

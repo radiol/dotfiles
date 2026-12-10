@@ -28,7 +28,6 @@ fi
 # Clean up Homebrew
 # ---------------------------------------------------------
 echo "Cleaning up Homebrew"
-brew uninstall --ignore-dependencies cmake || true
 brew update-reset && brew update
 
 # ---------------------------------------------------------
@@ -37,10 +36,7 @@ brew update-reset && brew update
 echo "Installing Homebrew Apps"
 brew install -q --cask font-hack-nerd-font
 brew install -q \
-  aicommit2 \
-  cmake \
   git \
-  jq \
   luarocks \
   openssl@3 \
   readline \
