@@ -18,11 +18,3 @@ fi
 
 # clipboard
 alias C=bp
-
-# gopass
-if type gopass &>/dev/null; then
-  # aicommits
-  if type aicommits &>/dev/null; then
-    alias aicommits='OPENAI_API_KEY=$(gopass show -o api/openai/api_key) aicommits'
-  fi
-fi

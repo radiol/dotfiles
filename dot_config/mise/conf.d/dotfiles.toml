@@ -34,6 +34,7 @@ node = "latest"
 python = "latest"
 ripgrep = "latest"
 sheldon = "latest"
+shellcheck = "latest"
 starship = "latest"
 topgrade = "latest"
 usage = "latest"
@@ -43,6 +44,9 @@ zoxide = "latest"
 
 # Not in the mise registry under a short name
 "aqua:babarot/gomi" = "latest"
+# The registry's "actionlint" is marked deprecated in favor of a new fork;
+# keep the upstream release, which tests/lint.sh and CI use
+"aqua:rhysd/actionlint" = "latest"
 
 # No official macOS binary, and the aqua backend compiles it there
 "cargo:eza" = "latest"

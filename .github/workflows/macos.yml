@@ -21,7 +21,7 @@ jobs:
       # whose relinking conflicts with the node formula
       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Copy checkout to chezmoi source dir
         shell: bash
         run: |
@@ -52,5 +52,5 @@ jobs:
       - name: Run unit tests
         shell: bash
         run: |
-          eval "$($HOME/.local/bin/mise activate bash)"
+          eval "$("$HOME/.local/bin/mise" activate bash)"
           bash tests/unit/run.sh

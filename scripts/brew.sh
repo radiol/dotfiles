@@ -25,10 +25,10 @@ if ! (type "brew" >/dev/null 2>&1); then
 fi
 
 # ---------------------------------------------------------
-# Clean up Homebrew
+# Update Homebrew
 # ---------------------------------------------------------
-echo "Cleaning up Homebrew"
-brew update-reset && brew update
+echo "Updating Homebrew"
+brew update
 
 # ---------------------------------------------------------
 # Install Homebrew Apps
