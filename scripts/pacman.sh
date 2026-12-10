@@ -31,18 +31,10 @@ sudo pacman -Sy -q --noconfirm \
   base-devel \
   cmake \
   curl \
-  direnv \
-  fd \
-  fzf \
   gcc \
   git \
-  go \
-  gopass \
   jq \
-  lazygit \
   luarocks \
-  neovim \
-  nodejs \
   noto-fonts-emoji \
   openssl \
   openssh \

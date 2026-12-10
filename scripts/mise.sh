@@ -30,6 +30,9 @@ MISE="${HOME}/.local/bin/mise"
 # machine-specific ones in ~/.config/mise/config.toml)
 "${MISE}" install
 
+# Let the install scripts that run after this one (go.sh) find the tools
+export PATH="${XDG_DATA_HOME:-${HOME}/.local/share}/mise/shims:${PATH}"
+
 "${MISE}" exec bat -- bat cache --build
 
 echo "::endgroup::"

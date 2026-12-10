@@ -39,17 +39,9 @@ brew install -q --cask font-hack-nerd-font
 brew install -q \
   aicommit2 \
   cmake \
-  direnv \
-  fd \
-  fzf \
   git \
-  go \
-  gopass \
   jq \
-  lazygit \
   luarocks \
-  neovim \
-  node \
   openssl@3 \
   readline \
   sqlite3 \
