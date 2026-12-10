@@ -29,11 +29,9 @@ LANG=C xdg-user-dirs-gtk-update --noconfirm
 echo "Installing Apps with Pacman"
 sudo pacman -Sy -q --noconfirm \
   base-devel \
-  cmake \
   curl \
   gcc \
   git \
-  jq \
   luarocks \
   noto-fonts-emoji \
   openssl \

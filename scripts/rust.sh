@@ -14,14 +14,4 @@ if ! (type "cargo" >/dev/null 2>&1); then
   source "$HOME/.cargo/env"
 fi
 
-# cargo-binstall lets mise install the "cargo:" tools in
-# ~/.config/mise/conf.d/dotfiles.toml from prebuilt binaries
-if ! (type "cargo-binstall" >/dev/null 2>&1); then
-  echo "Installing cargo-binstall"
-  curl -L --proto '=https' --tlsv1.2 -sSf \
-    https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh \
-    >install-binstall.sh
-  bash install-binstall.sh && rm install-binstall.sh
-fi
-
 echo "::endgroup::"
