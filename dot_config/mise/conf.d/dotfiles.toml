@@ -7,6 +7,10 @@
 # otherwise compiled from source. QuickInstall's builds are signed and
 # cargo-binstall checks the signature.
 cargo.binstall_quickinstall = true
+# Keep `go install` putting binaries in ~/go/bin (gomi, see scripts/go.sh).
+# Unset, mise points GOBIN at the go version's own install dir, so they
+# would vanish from PATH whenever go is upgraded.
+go.set_gobin = false
 
 [tools]
 bat = "latest"
