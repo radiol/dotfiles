@@ -38,13 +38,7 @@ brew install -q --cask font-hack-nerd-font
 brew install -q \
   git \
   luarocks \
-  openssl@3 \
-  readline \
-  sqlite3 \
-  tcl-tk \
   xclip \
-  xz \
-  zlib \
   zsh
 
 echo "::endgroup::"
