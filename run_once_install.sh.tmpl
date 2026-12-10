@@ -62,11 +62,6 @@ source {{ .chezmoi.sourceDir }}/scripts/rust.sh
 # ---------------------------------------------------------
 source {{ .chezmoi.sourceDir }}/scripts/mise.sh
 
-# ---------------------------------------------------------
-# Install go apps
-# ---------------------------------------------------------
-source {{ .chezmoi.sourceDir }}/scripts/go.sh
-
 # Create XDG folder
 mkdir -p ~/.local/state
 
