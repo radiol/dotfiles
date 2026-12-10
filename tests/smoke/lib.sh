@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Common setup for smoke checks. Source this at the top of each check.
 # A failed check exits 1.
 

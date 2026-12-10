@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared helpers for unit tests. Source this at the top of each test file.
 
 failures=0
