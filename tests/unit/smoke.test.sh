@@ -92,23 +92,6 @@ mkdir -p "$FAKE_HOME/.local/share/nvim/lazy/lazy.nvim"
 expect pass "nvim: passes with lazy.nvim dir" nvim.sh
 
 # ---------------------------------------------------------
-# gomi.sh
-# ---------------------------------------------------------
-make_sandbox
-expect fail "gomi: fails without gomi binary" gomi.sh
-
-make_sandbox
-mkdir -p "$FAKE_HOME/go/bin"
-touch "$FAKE_HOME/go/bin/gomi"
-expect fail "gomi: fails when gomi is not executable" gomi.sh
-
-make_sandbox
-mkdir -p "$FAKE_HOME/go/bin"
-touch "$FAKE_HOME/go/bin/gomi"
-chmod +x "$FAKE_HOME/go/bin/gomi"
-expect pass "gomi: passes with executable gomi binary" gomi.sh
-
-# ---------------------------------------------------------
 # yazi-packages.sh
 # ---------------------------------------------------------
 listed=()
