@@ -24,6 +24,23 @@
 echo "Operating System is {{$platform}}"
 
 # ---------------------------------------------------------
+# Re-run when an install script this platform uses changes, so machines set
+# up earlier get the packages added to the lists. A change to another
+# platform's scripts does not re-run it.
+# ---------------------------------------------------------
+{{- if $platform }}
+{{-   $scripts := list (printf "%s.sh" $platform) "rust.sh" "mise.sh" "udevgothic.sh" "delete-chezmoi.sh" }}
+{{-   if or (eq $platform "darwin") (eq $platform "ubuntu") }}
+{{-     $scripts = append $scripts "brew.sh" }}
+{{-   else }}
+{{-     $scripts = append $scripts "pacman.sh" }}
+{{-   end }}
+{{-   range $scripts | sortAlpha }}
+# {{ . }} hash: {{ include (printf "scripts/%s" .) | sha256sum }}
+{{-   end }}
+{{- end }}
+
+# ---------------------------------------------------------
 # Install packages for each platform
 # ---------------------------------------------------------
 source {{ .chezmoi.sourceDir }}/scripts/{{$platform}}.sh
@@ -65,4 +82,4 @@ mkdir -p ~/.local/state
 # ---------------------------------------------------------
 source {{ .chezmoi.sourceDir }}/scripts/delete-chezmoi.sh
 
-echo "Complete run_once_install.sh"
+echo "Complete run_onchange_install.sh"

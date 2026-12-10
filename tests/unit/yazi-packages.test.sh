@@ -70,7 +70,7 @@ run_rendered() {
 }
 
 # ---------------------------------------------------------
-# The script must run after run_once_install, which installs yazi via mise.
+# The script must run after run_onchange_install, which installs yazi via mise.
 # chezmoi runs scripts without before_/after_ in name order, and
 # "install-yazi-packages.sh" sorts before "install.sh".
 # ---------------------------------------------------------
