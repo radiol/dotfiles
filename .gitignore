@@ -19,6 +19,7 @@
 !.gitignore
 !.github/workflows/*
 !README.md
+!CHANGELOG.md
 
 # chezmoi files
 !.chezmoi.toml
