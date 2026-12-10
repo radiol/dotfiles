@@ -55,6 +55,11 @@ path=($HOME/.cargo/bin(N-/) $path)
 # Go
 path=($HOME/go/bin(N-/) $path)
 
+# mise shims, so tools from mise are found before `mise activate` runs
+# (sheldon and starship are used early in .zshrc) and in non-interactive
+# shells. `mise activate` later puts the real install dirs in front.
+path=(${XDG_DATA_HOME:-$HOME/.local/share}/mise/shims(N-/) $path)
+
 # ---------------------------------------------------------
 # Default editor
 # ---------------------------------------------------------

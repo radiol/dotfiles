@@ -1,0 +1,37 @@
+# Tools installed on every machine, managed by chezmoi.
+# Tools needed on only one machine go in ~/.config/mise/config.toml instead
+# (`mise use --global <tool>` writes there), which chezmoi leaves alone.
+
+[settings]
+# Crates without official binaries (bp, xcp, cargo-sweep, eza on macOS) are
+# otherwise compiled from source. QuickInstall's builds are signed and
+# cargo-binstall checks the signature.
+cargo.binstall_quickinstall = true
+
+[tools]
+bat = "latest"
+bottom = "latest"
+carapace = "latest"
+cargo-deny = "latest"
+cargo-release = "latest"
+chezmoi = "latest"
+delta = "latest"
+ghq = "latest"
+github-cli = "latest"
+jujutsu = "latest"
+lefthook = "latest"
+lua = "latest"
+python = "latest"
+ripgrep = "latest"
+sheldon = "latest"
+starship = "latest"
+topgrade = "latest"
+usage = "latest"
+yazi = "latest"
+zoxide = "latest"
+# No official macOS binary, and the aqua backend compiles it there
+"cargo:eza" = "latest"
+# Not in the mise registry
+"cargo:bp" = "latest"
+"cargo:cargo-sweep" = "latest"
+"cargo:xcp" = "latest"

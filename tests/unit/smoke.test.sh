@@ -154,6 +154,24 @@ expect fail "im-conf: fails without os-release when im.conf exists" im-conf.sh
 unset OS_RELEASE
 
 # ---------------------------------------------------------
+# mise-tools.sh
+# ---------------------------------------------------------
+make_sandbox
+expect fail "mise-tools: fails without mise" mise-tools.sh
+
+make_sandbox
+write_fake mise "starship  1.28.0  ~/.config/mise/conf.d/dotfiles.toml  latest"
+expect fail "mise-tools: fails when a tool is missing" mise-tools.sh
+
+make_sandbox
+write_fake_script mise 'echo "mise ERROR config parse error" >&2; exit 2'
+expect fail "mise-tools: fails when mise ls fails" mise-tools.sh
+
+make_sandbox
+write_fake mise ""
+expect pass "mise-tools: passes when no tool is missing" mise-tools.sh
+
+# ---------------------------------------------------------
 # chezmoi-verify.sh
 # ---------------------------------------------------------
 make_sandbox
