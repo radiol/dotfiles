@@ -26,6 +26,7 @@ fi
 # Install Brew Cask
 # ----------------------------------------------------------
 brew install --cask -q \
+  karabiner-elements \
   wezterm
 
 echo "::endgroup::"
