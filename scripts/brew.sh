@@ -34,7 +34,9 @@ brew update
 # Install Homebrew Apps
 # ---------------------------------------------------------
 echo "Installing Homebrew Apps"
-brew install -q --cask font-hack-nerd-font
+brew install -q --cask \
+  font-hack-nerd-font \
+  karabiner-elements
 brew install -q \
   git \
   luarocks \
