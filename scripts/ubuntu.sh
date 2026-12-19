@@ -19,6 +19,7 @@ sudo apt install -y -qq \
     file \
     language-pack-ja \
     procps \
+    unzip \
     wget &&
   sudo apt autoclean -qq
 
