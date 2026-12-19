@@ -11,13 +11,16 @@
                                     {
                                         "expression": "rex_ctrl_expiration > system.now.milliseconds",
                                         "type": "expression_if"
+                                    },
+                                    {
+                                        "bundle_identifiers": ["^com\\.superlogical\\.rex$"],
+                                        "type": "frontmost_application_if"
                                     }
                                 ],
                                 "from": {
                                     "key_code": "left_control",
                                     "modifiers": { "optional": ["caps_lock"] }
                                 },
-                                "parameters": { "basic.to_if_alone_timeout_milliseconds": 300 },
                                 "to": [
                                     {
                                         "set_variable": {
@@ -26,16 +29,37 @@
                                         }
                                     },
                                     {
-                                        "key_code": "left_control",
-                                        "lazy": true
+                                        "key_code": "h",
+                                        "modifiers": ["left_command"],
+                                        "repeat": false
                                     }
                                 ],
-                                "to_if_alone": [
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
                                     {
-                                        "key_code": "f12",
-                                        "modifiers": ["left_control", "left_shift"]
+                                        "expression": "rex_ctrl_expiration > system.now.milliseconds",
+                                        "type": "expression_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_control",
+                                    "modifiers": { "optional": ["caps_lock"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "rex_ctrl_expiration",
+                                            "value": 0
+                                        }
                                     },
-                                    { "key_code": "japanese_eisuu" }
+                                    {
+                                        "software_function": {
+                                            "open_application": { "bundle_identifier": "com.superlogical.rex" }
+                                        }
+                                    },
+                                    { "key_code": "japanese_eisuu", "repeat": false }
                                 ],
                                 "type": "basic"
                             },
