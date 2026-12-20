@@ -20,8 +20,16 @@ sudo apt install -y -qq \
     language-pack-ja \
     procps \
     unzip \
-    wget &&
+    wget \
+    zsh &&
   sudo apt autoclean -qq
+
+# Use the apt zsh as the login shell: it is listed in /etc/shells, unlike
+# the Homebrew one
+echo "Setting zsh as the login shell"
+if [ "$(getent passwd "$(id -un)" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
+  sudo chsh -s /usr/bin/zsh "$(id -un)"
+fi
 
 # Install wezterm for ubuntu
 echo "Installing wezterm for Ubuntu"
