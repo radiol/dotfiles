@@ -4,4 +4,5 @@
 packages = [
   "yazi-rs/plugins:smart-enter",
   "yazi-rs/plugins:full-border",
+  "yazi-rs/flavors:catppuccin-frappe",
 ]
