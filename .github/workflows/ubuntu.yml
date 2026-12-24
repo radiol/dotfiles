@@ -54,7 +54,7 @@ jobs:
         run: |
           login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
           echo "login shell: $login_shell"
-          [ "$login_shell" = "/usr/bin/zsh" ]
+          [ "${login_shell##*/}" = "zsh" ]
 
       - name: Set up linuxbrew PATH
         shell: bash
