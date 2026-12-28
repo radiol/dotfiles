@@ -33,10 +33,13 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git curl zsh \
+            git curl \
             build-essential pkg-config \
             ca-certificates
           sudo update-ca-certificates || true
+          # A fresh Ubuntu (e.g. WSL) has neither: scripts/ubuntu.sh must
+          # install them itself
+          sudo apt-get remove -y unzip zsh
 
       - name: Run chezmoi
         shell: bash
@@ -45,6 +48,13 @@ jobs:
         run: |
           set -euo pipefail
           /bin/bash -c "$(curl -fsLS chezmoi.io/get)" -- init --apply
+
+      - name: Check login shell is zsh
+        shell: bash
+        run: |
+          login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+          echo "login shell: $login_shell"
+          [ "${login_shell##*/}" = "zsh" ]
 
       - name: Set up linuxbrew PATH
         shell: bash

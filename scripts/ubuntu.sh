@@ -24,10 +24,11 @@ sudo apt install -y -qq \
     zsh &&
   sudo apt autoclean -qq
 
-# Use the apt zsh as the login shell: it is listed in /etc/shells, unlike
-# the Homebrew one
-echo "Setting zsh as the login shell"
-if [ "$(getent passwd "$(id -un)" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
+# Make zsh the login shell unless some zsh already is. Switch to the apt
+# one: it is listed in /etc/shells, unlike the Homebrew one
+login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+if [ "${login_shell##*/}" != "zsh" ]; then
+  echo "Setting zsh as the login shell"
   sudo chsh -s /usr/bin/zsh "$(id -un)"
 fi
 
